@@ -2,7 +2,8 @@ import { Button } from "react-bootstrap";
 import { IoIosBook } from "react-icons/io";
 
 const MyInfoButton = ({ movieTitle }) => {
-  const handleInfo = () => {
+  const handleInfo = (e) => {
+    e.stopPropagation();
     const query = encodeURIComponent(movieTitle);
     const wikipediaUrl = `https://it.wikipedia.org/wiki/Special:Search?search=${query}`;
     window.open(wikipediaUrl, "_blank", "noopener,noreferrer");

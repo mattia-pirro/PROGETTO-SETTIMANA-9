@@ -2,7 +2,8 @@ import { Button } from "react-bootstrap";
 import { IoIosPlay } from "react-icons/io";
 
 const MyTrailerButton = ({ movieTitle }) => {
-  const handleTrailer = () => {
+  const handleTrailer = (e) => {
+    e.stopPropagation();
     const query = encodeURIComponent(`${movieTitle} trailer`);
     const youtubeUrl = `https://www.youtube.com/results?search_query=${query}`;
     window.open(youtubeUrl, "_blank", "noopener,noreferrer");
@@ -15,7 +16,7 @@ const MyTrailerButton = ({ movieTitle }) => {
         onClick={handleTrailer}
       >
         <IoIosPlay style={{ width: "22px", height: "22px" }} className="m-0" />
-        Guarda il Trailer
+        Trailer
       </Button>
     </div>
   );

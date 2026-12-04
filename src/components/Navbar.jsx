@@ -32,7 +32,7 @@ const MyNavbar = () => {
                   type="text"
                   size="sm"
                   placeholder="Cerca e premi Invio"
-                  className="search-bar bg-dark text-light border-secondary shadow-none"
+                  className="search-bar bg-light text-dark border-secondary shadow-none"
                   style={{ width: "200px" }}
                 />
                 <div>

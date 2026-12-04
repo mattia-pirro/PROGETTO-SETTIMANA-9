@@ -10,14 +10,54 @@ class MyCarouselGallery extends Component {
     movies: [],
     loading: false,
     error: null,
+    cardsPerSlide: this.getCardsPerSlide(),
+    activeIndex: 0,
+  };
+
+  getCardsPerSlide() {
+    if (window.innerWidth < 576) {
+      return 1;
+    }
+    if (window.innerWidth < 768) {
+      return 2;
+    }
+    if (window.innerWidth < 992) {
+      return 3;
+    }
+    if (window.innerWidth < 1200) {
+      return 4;
+    }
+    return 6;
+  }
+
+  handleResize = () => {
+    const nextCount = this.getCardsPerSlide();
+    if (nextCount !== this.state.cardsPerSlide) {
+      this.setState({ cardsPerSlide: nextCount, activeIndex: 0 });
+    }
+  };
+
+  handleSelect = (selectedIndex) => {
+    this.setState({ activeIndex: selectedIndex });
   };
 
   componentDidMount() {
     this.fetchMovies();
+    window.addEventListener("resize", this.handleResize);
+  }
+
+  componentDidUpdate(prevProps) {
+    if (prevProps.query !== this.props.query) {
+      this.fetchMovies();
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("resize", this.handleResize);
   }
 
   fetchMovies = async () => {
-    this.setState({ loading: true, error: null });
+    this.setState({ loading: true, error: null, activeIndex: 0 });
     try {
       const response = await fetch(omdbUrl({ s: this.props.query }));
       if (!response.ok) {
@@ -34,11 +74,11 @@ class MyCarouselGallery extends Component {
   };
 
   render() {
-    const { movies, loading, error } = this.state;
+    const { movies, loading, error, cardsPerSlide, activeIndex } = this.state;
 
     const slides = [];
-    for (let i = 0; i < movies.length; i += 6) {
-      slides.push(movies.slice(i, i + 6));
+    for (let i = 0; i < movies.length; i += cardsPerSlide) {
+      slides.push(movies.slice(i, i + cardsPerSlide));
     }
 
     let content = null;
@@ -56,29 +96,31 @@ class MyCarouselGallery extends Component {
       );
     } else {
       content = (
-        <>
-          <Carousel interval={null} indicators={false} wrap={false}>
-            {slides.map((slide, index) => (
-              <Carousel.Item key={index}>
-                <Row className="py-3 px-5">
-                  {slide.map((movie) => (
-                    <MyCard key={movie.imdbID} movie={movie} />
-                  ))}
-                </Row>
-              </Carousel.Item>
-            ))}
-          </Carousel>
-        </>
+        <Carousel
+          interval={null}
+          indicators={false}
+          wrap={false}
+          activeIndex={activeIndex}
+          onSelect={this.handleSelect}
+        >
+          {slides.map((slide, index) => (
+            <Carousel.Item key={`${cardsPerSlide}-${index}`}>
+              <Row className="py-3 px-5">
+                {slide.map((movie) => (
+                  <MyCard key={movie.imdbID} movie={movie} />
+                ))}
+              </Row>
+            </Carousel.Item>
+          ))}
+        </Carousel>
       );
     }
 
     return (
-      <>
-        <section>
-          <h5 className="text-light px-5">{this.props.title}</h5>
-          {content}
-        </section>
-      </>
+      <section>
+        <h5 className="text-light px-5">{this.props.title}</h5>
+        {content}
+      </section>
     );
   }
 }

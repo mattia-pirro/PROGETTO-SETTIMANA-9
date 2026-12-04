@@ -43,9 +43,17 @@ class MyCarouselGallery extends Component {
 
     let content = null;
     if (loading) {
-      content = <MySpinner />;
+      content = (
+        <div className="px-5">
+          <MySpinner />
+        </div>
+      );
     } else if (error) {
-      content = <ErrorAlert message={error} />;
+      content = (
+        <div className="px-5">
+          <ErrorAlert message={error} />
+        </div>
+      );
     } else {
       content = (
         <>

@@ -7,6 +7,10 @@ body {
   color: #2b3035;
 }
 
+.search-bar:focus {
+  border-color: #d82224 !important;
+}
+
 .btnGenres:hover {
   background-color: #2b3035 !important;
 }
@@ -27,4 +31,38 @@ body {
 .movie-card:hover {
   transform: scale(1.1);
   z-index: 1;
+}
+
+.title {
+  color: #d82224 !important;
+}
+
+.form-input,
+.search-bar {
+  background-color: white !important;
+  color: #111111 !important;
+}
+
+.form-input::placeholder {
+  color: #2b3035 !important;
+}
+
+.form-input:focus {
+  border-color: #d82224 !important;
+}
+
+.btn-danger {
+  background-color: #d82224 !important;
+}
+
+.btn-danger:hover {
+  background-color: #a71a1d !important;
+}
+
+.btn-close {
+  filter: invert(1);
+}
+
+.btn-close:focus {
+  box-shadow: none;
 }

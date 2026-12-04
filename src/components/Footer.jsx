@@ -5,7 +5,7 @@ const MyFooter = () => {
   return (
     <>
       <footer
-        className="navbar py-0 px-2"
+        className="navbar py-0 px-5 mt-2"
         style={{ backgroundColor: "#1A1A1A" }}
         data-bs-theme="dark"
       >
@@ -59,7 +59,11 @@ const MyFooter = () => {
             </Col>
           </Row>
 
-          <Button variant="outline-secondary" size="sm" className="mt-3">
+          <Button
+            variant="outline-secondary"
+            size="sm"
+            className="mt-3 rounded-0"
+          >
             Service Code
           </Button>
           <p className="small text-muted mt-4 mb-1">

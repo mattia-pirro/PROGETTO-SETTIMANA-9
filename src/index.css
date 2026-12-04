@@ -1,9 +1,23 @@
 body {
   min-width: 375px;
+  background-color: #111111;
 }
 
 .search-bar::placeholder {
-  color: #666666;
+  color: #2b3035;
+}
+
+.btnGenres:hover {
+  background-color: #2b3035 !important;
+}
+
+.dropdown:focus {
+  background-color: #2b3035 !important;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 2rem;
 }
 
 .movie-card {

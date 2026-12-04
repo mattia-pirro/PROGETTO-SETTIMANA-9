@@ -10,6 +10,7 @@ const MyNavbar = () => {
           expand="lg"
           style={{ backgroundColor: "#1A1A1A" }}
           data-bs-theme="dark"
+          className="px-5"
         >
           <Container fluid className="px-4 py-2">
             <Navbar.Brand

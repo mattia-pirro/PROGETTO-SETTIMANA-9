@@ -25,7 +25,7 @@ class MyCarouselGallery extends Component {
       }
       const data = await response.json();
       checkOmdb(data);
-      this.setState({ movies: data.Search });
+      this.setState({ movies: data.Search || [] });
     } catch (err) {
       this.setState({ error: err.message });
     } finally {

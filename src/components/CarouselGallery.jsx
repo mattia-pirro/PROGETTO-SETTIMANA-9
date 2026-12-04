@@ -48,25 +48,29 @@ class MyCarouselGallery extends Component {
       content = <ErrorAlert message={error} />;
     } else {
       content = (
-        <Carousel interval={null} indicators={false} wrap={false}>
-          {slides.map((slide, index) => (
-            <Carousel.Item key={index}>
-              <Row className="py-3 px-5">
-                {slide.map((movie) => (
-                  <MyCard key={movie.imdbID} movie={movie} />
-                ))}
-              </Row>
-            </Carousel.Item>
-          ))}
-        </Carousel>
+        <>
+          <Carousel interval={null} indicators={false} wrap={false}>
+            {slides.map((slide, index) => (
+              <Carousel.Item key={index}>
+                <Row className="py-3 px-5">
+                  {slide.map((movie) => (
+                    <MyCard key={movie.imdbID} movie={movie} />
+                  ))}
+                </Row>
+              </Carousel.Item>
+            ))}
+          </Carousel>
+        </>
       );
     }
 
     return (
-      <section>
-        <h5 className="text-light px-5">{this.props.title}</h5>
-        {content}
-      </section>
+      <>
+        <section>
+          <h5 className="text-light px-5">{this.props.title}</h5>
+          {content}
+        </section>
+      </>
     );
   }
 }

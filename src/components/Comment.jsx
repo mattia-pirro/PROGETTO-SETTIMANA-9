@@ -25,8 +25,8 @@ const MyComment = ({ comment, onDelete }) => {
       <div className="d-flex flex-column align-items-center w-100 gap-3">
         <div className="w-100">
           <div>
-            <p className="m-0 text-white fw-bold d-flex align-items-center small">
-              <FaUserCircle className="fs-1 me-2" />
+            <p className="m-0 text-white d-flex align-items-center small">
+              <FaUserCircle className="fs-1 d-none d-sm-flex me-0 me-sm-2" />
               {comment.author}
             </p>
           </div>

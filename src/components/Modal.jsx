@@ -23,7 +23,7 @@ class MyModal extends Component {
             style={{ backgroundColor: "#1A1A1A" }}
             closeButton
           >
-            <Modal.Title className="fs-3 title">{movie.Title}</Modal.Title>
+            <Modal.Title className="fs-3 title pe-3">{movie.Title}</Modal.Title>
           </Modal.Header>
           <Modal.Body
             className="rounded-0 border-0 pt-0"
